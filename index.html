@@ -9,31 +9,92 @@
 <body>
     <div class="container">
         <header>
-            <h1>ようこそ！</h1>
-            <p class="subtitle">カーソルエディタで作成したシンプルなウェブページ</p>
+            <h1 class="fade-in">ようこそ！</h1>
+            <p class="subtitle fade-in-delay">カーソルエディタで作成したシンプルなウェブページ</p>
         </header>
         
         <main>
-            <section class="card">
+            <section class="card slide-in">
+                <div class="card-icon">🎨</div>
                 <h2>カードデザイン</h2>
                 <p>これはシンプルなカードコンポーネントの例です。モダンなデザインで見やすく作成されています。</p>
+                <button class="btn">詳細を見る</button>
             </section>
             
-            <section class="card">
+            <section class="card slide-in-delay">
+                <div class="card-icon">📱</div>
                 <h2>レスポンシブ対応</h2>
                 <p>このページは様々な画面サイズに対応しています。モバイルデバイスでも快適に閲覧できます。</p>
+                <button class="btn">詳細を見る</button>
             </section>
             
-            <section class="card">
+            <section class="card slide-in-delay-2">
+                <div class="card-icon">⚙️</div>
                 <h2>カスタマイズ可能</h2>
                 <p>HTMLとCSSを編集することで、簡単にデザインを変更できます。お好みのスタイルに調整してみてください。</p>
+                <button class="btn">詳細を見る</button>
             </section>
         </main>
+        
+        <div class="interactive-section">
+            <h2>インタラクティブな要素</h2>
+            <div class="button-group">
+                <button class="btn-primary" onclick="changeColor()">色を変更</button>
+                <button class="btn-primary" onclick="showMessage()">メッセージ表示</button>
+                <button class="btn-primary" onclick="toggleAnimation()">アニメーション切替</button>
+            </div>
+            <div id="message" class="message"></div>
+        </div>
         
         <footer>
             <p>&copy; 2024 カーソルエディタ サンプル</p>
         </footer>
     </div>
+    
+    <script>
+        let colorIndex = 0;
+        const colors = [
+            'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+            'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+            'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+            'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
+            'linear-gradient(135deg, #fa709a 0%, #fee140 100%)'
+        ];
+        
+        function changeColor() {
+            colorIndex = (colorIndex + 1) % colors.length;
+            document.body.style.background = colors[colorIndex];
+        }
+        
+        function showMessage() {
+            const message = document.getElementById('message');
+            const messages = [
+                'こんにちは！',
+                '素晴らしいデザインですね！',
+                'インタラクティブな要素が追加されました！',
+                'ブラウザで確認してみてください！'
+            ];
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            message.textContent = randomMessage;
+            message.classList.add('show');
+            setTimeout(() => {
+                message.classList.remove('show');
+            }, 3000);
+        }
+        
+        let animationEnabled = true;
+        function toggleAnimation() {
+            animationEnabled = !animationEnabled;
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                if (animationEnabled) {
+                    card.style.animation = '';
+                } else {
+                    card.style.animation = 'none';
+                }
+            });
+        }
+    </script>
 </body>
 </html>
 
